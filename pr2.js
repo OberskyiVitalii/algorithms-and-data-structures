@@ -13,56 +13,62 @@ const printArray = (arr) => {
 };
 
 const bubbleSort = (arr, reverse = false) => {
-	for (let i = 0; i < arr.length; i++) {
-		for (let j = 0; j < arr.length - 1; j++) {
+	const result = [...arr]
+
+	for (let i = 0; i < result.length; i++) {
+		for (let j = 0; j < result.length - 1; j++) {
 			if (
-				(reverse && arr[j] < arr[j + 1]) ||
-				(!reverse && arr[j] > arr[j + 1])
+				(reverse && result[j] < result[j + 1]) ||
+				(!reverse && result[j] > result[j + 1])
 			) {
-				let temp = arr[j];
-				arr[j] = arr[j + 1];
-				arr[j + 1] = temp;
+				let temp = result[j];
+				result[j] = result[j + 1];
+				result[j + 1] = temp;
 			}
 		}
 	}
 
-	return arr;
+	return result;
 };
 
 const insertionSort = (arr, reverse = false) => {
-	for (let i = 1; i < arr.length; i++) {
-		let current = arr[i];
+    const result = [...arr]
+    
+	for (let i = 1; i < result.length; i++) {
+		let current = result[i];
 		let j = i - 1;
 
 		while (
-			(reverse && j >= 0 && arr[j] < current) ||
-			(!reverse && j >= 0 && arr[j] > current)
+			(reverse && j >= 0 && result[j] < current) ||
+			(!reverse && j >= 0 && result[j] > current)
 		) {
-			arr[j + 1] = arr[j];
+			result[j + 1] = result[j];
 			j = j - 1;
 		}
-		arr[j + 1] = current;
+		result[j + 1] = current;
 	}
 
-	return arr;
+	return result;
 };
 
 const selectionSort = (arr, reverse = false) => {
-	for (let i = 0; i < arr.length - 1; i++) {
+    const result = [...arr]
+
+	for (let i = 0; i < result.length - 1; i++) {
 		let min = i;
 
-		for (let j = i + 1; j < arr.length; j++) {
-			if ((reverse && arr[j] > arr[min]) || (!reverse && arr[j] < arr[min])) {
+		for (let j = i + 1; j < result.length; j++) {
+			if ((reverse && result[j] > result[min]) || (!reverse && result[j] < result[min])) {
 				min = j;
 			}
 		}
 
-		let temp = arr[i];
-		arr[i] = arr[min];
-		arr[min] = temp;
+		let temp = result[i];
+		result[i] = result[min];
+		result[min] = temp;
 	}
 
-	return arr;
+	return result;
 };
 
 const arr = generateArray(100);
